@@ -1,0 +1,27 @@
+{
+  "name": "cypress-todomvc-practice",
+  "version": "1.0.0",
+  "description": "Cypress와 TypeScript를 사용해 TodoMVC(JavaScript ES6) 애플리케이션을 대상으로 E2E 테스트를 연습하는 프로젝트입니다.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ph-value/cypress-todomvc-practice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ph-value/cypress-todomvc-practice/issues"
+  },
+  "homepage": "https://github.com/ph-value/cypress-todomvc-practice#readme",
+  "devDependencies": {
+    "cypress": "^15.13.1",
+    "typescript": "^6.0.2"
+  }
+}
