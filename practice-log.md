@@ -98,4 +98,50 @@ export default defineConfig({
 ## 간단한 시나리오 작성
 [Cypress TodoMVP Test Scenarios](./cypress-test-scenarios.md)
 
+---
 
+## 예제 Cypress 프로젝트 찾아보고 둘러보기
+
+[cypress-example-recipes](https://github.com/cypress-io/cypress-example-recipes/)
+
+---
+
+## TIL : Today I Learned
+[todo-add.cy.ts](./cypress/e2e/todo-add.cy.ts)를 작성하며
+
+```ts
+cy.get('.todo-list li').each(($li, index) => {
+      cy.wrap($li)
+      .invoke('text')
+      .then((rawText) => {
+        const normalized = rawText.trim()
+        expect(normalized).to.eq(displayedTodos[index])
+      })
+    })
+```
+- `cy.wrap($li)` : 요소나 일반 값을 Cypress 체인으로 감싸서 Cypress 명령을 이어서 사용할 수 있게 함
+- Cypress 체인이란? : Cypress가 이 명령들을 큐에 넣고 순서대로 실행/재시도까지 관리해줘서 테스트가 안정적임
+- `invoke('text')` : 해당 요소의 `text()`메서드를 호출해서 문자열을 가져오는 명령.
+- `expect(actualCount).to.eq(expectedCount)` : 실제값과 기대값이 완전히 같은지 검사하는 assertion.
+- `const isMainHidden = $body.find('main.main').css('display') === 'none'` : CSS 속성을 가져올 때 사용
+- alias
+  - `.as('이름')`으로 저장하고 `cy.get('@이름')`으로 꺼내 씀.
+  ```ts
+  // 1) 요소 alias
+  cy.get('.new-todo').as('input')
+  cy.get('@input').type('Buy milk{enter}')
+  ```
+
+  ```ts
+  // 2) 값 alias
+  cy.wrap(3).as('count')
+  cy.get('@count').then((count) => {
+    expect(count).to.eq(3)
+  })
+  ```
+
+  ```ts
+  // 3) 네트워크 alias
+  cy.intercept('GET', '/api/todos').as('getTodos')
+  cy.wait('@getTodos').its('response.statusCode').should('eq', 200)
+  ```
