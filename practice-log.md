@@ -1,5 +1,4 @@
 
-# Day 01
 ## 1. 프로젝트 생성 및 실행 확인
 
 ```bash
@@ -64,7 +63,6 @@ export default defineConfig({
     
 ---
 
-# Day 02
 ## 예제 코드 실행 -> 오류 발생 
 
 ### 공식 문서의 예제를 실행하니 오류가 발생하여 해결하는 과정
@@ -94,5 +92,10 @@ export default defineConfig({
     })
   })
   ```
+
+---
+
+## 간단한 시나리오 작성
+[Cypress TodoMVP Test Scenarios](./cypress-test-scenarios.md)
 
 

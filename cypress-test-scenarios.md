@@ -1,4 +1,4 @@
-# Cypress Test Scenarios
+# Cypress TodoMVP Test Scenarios
 
 ## 목적
 - TodoMVC E2E 테스트를 작성하기 전에 핵심 사용자 흐름을 먼저 정리한다.
