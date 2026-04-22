@@ -107,7 +107,7 @@ export default defineConfig({
 ---
 
 ## TIL : Today I Learned
-[todo-add.cy.ts](./cypress/e2e/todo-add.cy.ts)를 작성하며
+### [todo-add.cy.ts](./cypress/e2e/todo-add.cy.ts)를 작성하며
 
 ```ts
 cy.get('.todo-list li').each(($li, index) => {
@@ -145,3 +145,64 @@ cy.get('.todo-list li').each(($li, index) => {
   cy.intercept('GET', '/api/todos').as('getTodos')
   cy.wait('@getTodos').its('response.statusCode').should('eq', 200)
   ```
+
+---
+### [todo-delete.cy.ts](./cypress/e2e/todo-delete.cy.ts)를 작성하며
+- assert에 해당하는 `should`를 Arrange 단계에서 아래와 같이 작성하는게 맞나 싶어서 AI에게 물어보았다.
+```ts
+it('삭제 버튼을 클릭하면 해당 Todo가 삭제된다.', () => {
+
+        cy.get('.todo-list li').should('have.length', 3);
+
+        // 삭제 버튼 클릭
+        cy.get('.todo-list li').first().trigger('mouseover')
+        cy.get('.todo-list li').first().find('.destroy').click({ force: true });
+
+        cy.get('.todo-list li').should('have.length', 2);
+    })
+```
+</br>
+
+  > 이 케이스에서는 Arrange를 “검증”보다 “준비” 중심으로 쓰면 깔끔해요.
+
+- 그리고 AAA, GWT으로 작성한다면 어떻게 작성하는지 물어보고 각각의 코드를 비교해보았다.
+
+- AAA
+```ts
+it('삭제 버튼을 클릭하면 해당 Todo가 삭제된다.', () => {
+  // Arrange
+  const targetTodo = 'Buy milk';
+  cy.contains('.todo-list li', targetTodo).as('target');
+
+  // Act
+  cy.get('@target').trigger('mouseover');
+  cy.get('@target').find('.destroy').click({ force: true });
+
+  // Assert
+  cy.contains('.todo-list li', targetTodo).should('not.exist');
+  cy.get('.todo-list li').should('have.length', 2);
+});
+
+```
+
+- GWT
+```ts
+it('삭제 버튼을 클릭하면 해당 Todo가 삭제된다.', () => {
+  // Given: 기본 Todo 3개가 등록되어 있고, 삭제할 항목이 보인다.
+  cy.contains('.todo-list li', 'Buy milk').as('targetTodo');
+
+  // When: 해당 Todo의 삭제 버튼을 클릭한다.
+  cy.get('@targetTodo').trigger('mouseover');
+  cy.get('@targetTodo').find('.destroy').click({ force: true });
+
+  // Then: 해당 Todo는 목록에서 사라지고, 전체 개수는 2개가 된다.
+  cy.contains('.todo-list li', 'Buy milk').should('not.exist');
+  cy.get('.todo-list li').should('have.length', 2);
+});
+```
+
+- 두 방식 모두 전체 개수로 assertion 하길래 삭제 전 3개를 확인 하지 않는 이유를 물었더니 아래와 같이 응답함.
+  > “전제 상태를 만든다”가 핵심이라서, *이미 beforeEach에서 3개를 확실히 만들고 있다면* 생략 가능합니다.</br>
+  다만 테스트를 더 _방어적으로_ 쓰고 싶으면 Given에 전제 검증을 넣어도 됩니다.
+
+- :question: [WIP] 실무에서도 이렇게 쓰는지 깃헙 레포를 찾아봐야겠다.
